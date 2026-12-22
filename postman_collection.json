@@ -1,0 +1,59 @@
+{
+  "info": {
+    "name": "WeatherPulse Advisor API (AzTU)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Health Check (200 OK)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://127.0.0.1:5000/api/health", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "5000", "path": ["api", "health"] }
+      }
+    },
+    {
+      "name": "2. Current Weather - Baku (200 OK)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://127.0.0.1:5000/api/weather/Baku", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "5000", "path": ["api", "weather", "Baku"] }
+      }
+    },
+    {
+      "name": "3. Invalid City Error (404 Not Found)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://127.0.0.1:5000/api/weather/InvalidCityXYZ123", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "5000", "path": ["api", "weather", "InvalidCityXYZ123"] }
+      }
+    },
+    {
+      "name": "4. Analyze Weather - Baku Running (200 OK)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"city\": \"Baku\",\n  \"activity\": \"running\"\n}" },
+        "url": { "raw": "http://127.0.0.1:5000/api/weather/analyze", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "5000", "path": ["api", "weather", "analyze"] }
+      }
+    },
+    {
+      "name": "5. Analyze Weather - Invalid Activity (400 Bad Request)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"city\": \"Baku\",\n  \"activity\": \"swimming\"\n}" },
+        "url": { "raw": "http://127.0.0.1:5000/api/weather/analyze", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "5000", "path": ["api", "weather", "analyze"] }
+      }
+    },
+    {
+      "name": "6. Compare Cities - Baku, Istanbul, London (200 OK)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"cities\": [\"Baku\", \"Istanbul\", \"London\"],\n  \"activity\": \"travel\"\n}" },
+        "url": { "raw": "http://127.0.0.1:5000/api/weather/compare", "protocol": "http", "host": ["127", "0", "0", "1"], "port": "5000", "path": ["api", "weather", "compare"] }
+      }
+    }
+  ]
+}
